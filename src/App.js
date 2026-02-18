@@ -6,23 +6,40 @@ const BASE_URL = "https://botfilter-h5ddh6dye8exb7ha.centralus-01.azurewebsites.
 function App() {
   const [candidate, setCandidate] = useState(null);
   const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const email = "gustavoayala25@gmail.com";
 
   useEffect(() => {
-    fetch(`${BASE_URL}/api/candidate/get-by-email?email=${email}`)
-      .then(res => res.json())
-      .then(data => {
-        setCandidate(data);
-      });
+    const loadData = async () => {
+      try {
+        const candidateRes = await fetch(
+          `${BASE_URL}/api/candidate/get-by-email?email=${email}`
+        );
 
-    fetch(`${BASE_URL}/api/jobs/get-list`)
-      .then(res => res.json())
-      .then(data => {
-        setJobs(data);
-      });
+        const candidateData = await candidateRes.json();
+        setCandidate(candidateData);
 
+        const jobsRes = await fetch(
+          `${BASE_URL}/api/jobs/get-list`
+        );
+
+        const jobsData = await jobsRes.json();
+        setJobs(jobsData);
+
+      } catch (err) {
+        setError("Error loading data");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadData();
   }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
 
   return (
     <div style={{ padding: "20px" }}>
@@ -33,4 +50,3 @@ function App() {
 }
 
 export default App;
-
