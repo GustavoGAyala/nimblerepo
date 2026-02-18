@@ -42,10 +42,7 @@ function App() {
   if (error) return <p>{error}</p>;
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Available Positions</h1>
       <JobList jobs={jobs} candidate={candidate} />
-    </div>
   );
 }
 

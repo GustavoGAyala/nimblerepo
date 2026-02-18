@@ -59,37 +59,34 @@ function JobList({ jobs, candidate }) {
   };
 
   return (
-    <div>
+    <div className="container">
+      <h1 className="title">Available Positions</h1>
+
       {jobs.map((job) => (
-        <div
-          key={job.id}
-          style={{
-            border: "1px solid #ddd",
-            padding: "15px",
-            marginBottom: "10px",
-            borderRadius: "6px"
-          }}
-        >
-          <h3>{job.title}</h3>
+        <div key={job.id} className="card">
+          <h3 className="job-title">{job.title}</h3>
 
-          <input
-            type="text"
-            placeholder="GitHub repository URL"
-            value={repoUrls[job.id] || ""}
-            onChange={(e) => handleChange(job.id, e.target.value)}
-            style={{ marginRight: "10px", width: "60%" }}
-          />
+          <div className="row">
+            <input
+              type="text"
+              placeholder="https://github.com/your-user/your-repo"
+              value={repoUrls[job.id] || ""}
+              onChange={(e) => handleChange(job.id, e.target.value)}
+              className="repo-input"
+            />
 
-          <button
-            onClick={() => handleSubmit(job.id)}
-            disabled={loadingJobId === job.id}
-          >
-            {loadingJobId === job.id ? "Submitting..." : "Submit"}
-          </button>
+            <button
+              onClick={() => handleSubmit(job.id)}
+              disabled={loadingJobId === job.id}
+              className="submit-button"
+            >
+              {loadingJobId === job.id ? "Submitting..." : "Submit"}
+            </button>
+          </div>
         </div>
       ))}
 
-      {message && <p style={{ marginTop: "15px" }}>{message}</p>}
+      {message && <p className="message">{message}</p>}
     </div>
   );
 }
